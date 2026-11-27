@@ -11,7 +11,7 @@ const utilities: { id: number; icon: string; name: string; path: string; descrip
   { id: 4, icon: '💸', name: 'Split Expense', path: '/split', description: 'Split bills with friends, shareable via link' },
   { id: 5, icon: '🔳', name: 'QR Code Generator & Reader', path: '/qr', description: 'Generate or scan QR codes' },
   { id: 6, icon: '🔏', name: 'Password Generator', path: '/password', description: 'Strong random passwords — length, character sets, strength meter, copy' },
-  { id: 7, icon: '✍️', name: 'Grammar Fixer', path: '/grammar', description: 'Fix grammar & wording as you type — Indian/US/UK English, casual or formal, Reddit DM or comment style' },
+  { id: 7, icon: '✍️', name: 'Grammar Fixer', path: '/grammar', description: 'Fix grammar & wording as you type — Indian/US/UK English, casual or formal, Reddit DM or comment style', keywords: 'correct sentence correction spelling spell check proofread rewrite typo english' },
   { id: 8, icon: '📋', name: 'Paste Bin', path: '/paste', description: 'Public & private pastes — clickable links, copy, edit, remove' },
   { id: 9, icon: '⛽', name: 'Fuel & Trip Tracker', path: '/fuel', description: 'Log trips & fuel — litres, range, distance, history & PDF export' },
   { id: 10, icon: '💪', name: 'Workout Manager', path: '/workout', description: 'Track reps, steps & rest timer' },
@@ -84,12 +84,9 @@ function Home() {
     if (!searchQuery) return true;
     if (util.name === 'Coming Soon') return false;
 
-    const query = searchQuery.toLowerCase();
-    return (
-      util.name.toLowerCase().includes(query) ||
-      util.description.toLowerCase().includes(query) ||
-      (util.keywords?.toLowerCase().includes(query) ?? false)
-    );
+    // Every word must appear somewhere, in any order — so 'sentence correct' finds Grammar Fixer too
+    const haystack = `${util.name} ${util.description} ${util.keywords ?? ''}`.toLowerCase();
+    return searchQuery.toLowerCase().split(/\s+/).filter(Boolean).every(word => haystack.includes(word));
   });
 
   return (
