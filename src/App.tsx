@@ -28,6 +28,9 @@ import { Bookmarks } from './pages/Bookmarks'
 import { MediaBrowser } from './pages/MediaBrowser'
 import { GrammarFixer } from './pages/GrammarFixer'
 import { AdminData } from './pages/AdminData'
+import { Clock } from './pages/Clock'
+import { Timer } from './pages/Timer'
+import { Stopwatch } from './pages/Stopwatch'
 
 function App() {
   return (
@@ -63,6 +66,9 @@ function App() {
         <Route path="/bookmarks" element={<Bookmarks />} />
         <Route path="/media" element={<MediaBrowser />} />
         <Route path="/grammar" element={<GrammarFixer />} />
+        <Route path="/clock" element={<Clock />} />
+        <Route path="/timer" element={<Timer />} />
+        <Route path="/stopwatch" element={<Stopwatch />} />
         {/* Unlisted: read-only Firestore console, admin accounts only. */}
         <Route path="/admin" element={<AdminData />} />
       </Routes>
