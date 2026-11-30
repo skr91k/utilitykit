@@ -104,6 +104,31 @@ export function ContactUs() {
     return () => unsubscribe()
   }, [user, chatReady])
 
+  // Size the chat to the visible viewport. When the soft keyboard opens it shrinks
+  // (and iOS scrolls it down), so the input bar rides up on top of the keyboard.
+  useEffect(() => {
+    const vv = window.visualViewport
+    if (!vv) return
+    const root = document.documentElement.style
+    const update = () => {
+      const list = messagesEndRef.current?.parentElement
+      const atBottom = !list || list.scrollHeight - list.scrollTop - list.clientHeight < 80
+      root.setProperty('--chat-vh', `${vv.height}px`)
+      root.setProperty('--chat-vtop', `${vv.offsetTop}px`)
+      // Keep the latest message visible when the keyboard opens, unless you'd scrolled up
+      if (atBottom && list) requestAnimationFrame(() => { list.scrollTop = list.scrollHeight })
+    }
+    update()
+    vv.addEventListener('resize', update)
+    vv.addEventListener('scroll', update)
+    return () => {
+      vv.removeEventListener('resize', update)
+      vv.removeEventListener('scroll', update)
+      root.removeProperty('--chat-vh')
+      root.removeProperty('--chat-vtop')
+    }
+  }, [])
+
   // Auto scroll to bottom on new messages
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' })
@@ -348,7 +373,7 @@ export function ContactUs() {
   }
 
   return (
-    <div className="contact-page">
+    <div className="contact-page chat-page">
       <div className="contact-container" style={{ marginTop: '0' }}>
         {/* Header with small contact info */}
         <div className="contact-header-small">

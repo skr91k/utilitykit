@@ -353,7 +353,13 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  /* the global button rule's 0.6em 1.2em padding left the icon ~2px wide */
+  padding: 0;
   transition: background 0.2s;
+}
+
+.send-btn svg {
+  flex-shrink: 0;
 }
 
 .send-btn:hover:not(:disabled) {
@@ -378,6 +384,33 @@
   to {
     transform: rotate(360deg);
   }
+}
+
+/* User chat page: fills the visible viewport so the input bar sits at the bottom,
+   and follows the soft keyboard (--chat-vh / --chat-vtop come from visualViewport). */
+.contact-page.chat-page {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--chat-vh, 100dvh);
+  min-height: 0;
+  transform: translateY(var(--chat-vtop, 0px));
+  overflow: hidden;
+}
+
+.chat-page .contact-container {
+  min-height: 0;
+}
+
+.chat-page .contact-header-small,
+.chat-page .chat-input-area {
+  flex-shrink: 0;
+}
+
+.chat-page .chat-messages {
+  min-height: 0;
+  max-height: none;
 }
 
 /* Login prompt */
