@@ -1,7 +1,24 @@
 import { useState } from 'react';
 import type { CounterTask } from '../utils/counterFirebase';
+import { DEFAULT_ADHKAR_NAMES } from '../utils/counterFirebase';
 import { TaskForm } from './TaskForm';
 import type { TaskFormValues } from './TaskForm';
+
+const FIRST_EDIT_KEY = 'counter_first_edit';
+
+/** A default adhkar opened for the first time on this device shows its editor first (like the Android app). */
+const shouldEditFirst = (task: CounterTask): boolean => {
+  if (task.isDefault || !DEFAULT_ADHKAR_NAMES.includes(task.name)) return false;
+  let seen: string[] = [];
+  try {
+    seen = JSON.parse(localStorage.getItem(FIRST_EDIT_KEY) || '[]');
+  } catch {
+    seen = [];
+  }
+  if (seen.includes(task.id)) return false;
+  localStorage.setItem(FIRST_EDIT_KEY, JSON.stringify([...seen, task.id]));
+  return true;
+};
 
 interface TaskListProps {
   tasks: CounterTask[];
@@ -16,6 +33,8 @@ interface TaskListProps {
 export function TaskList({ tasks, loading, onSelectTask, onAddTask, onEditTask, onDeleteTask, onReorderTasks }: TaskListProps) {
   const [showForm, setShowForm] = useState(false);
   const [editingTask, setEditingTask] = useState<CounterTask | null>(null);
+  // First tap on a default adhkar: open its editor first, then the task once saved
+  const [openAfterSave, setOpenAfterSave] = useState(false);
   const [deleteConfirm, setDeleteConfirm] = useState<CounterTask | null>(null);
   // Reorder mode: draftIds is the working order of non-default tasks
   const [draftIds, setDraftIds] = useState<string[] | null>(null);
@@ -83,6 +102,7 @@ export function TaskList({ tasks, loading, onSelectTask, onAddTask, onEditTask, 
   const closeForm = () => {
     setShowForm(false);
     setEditingTask(null);
+    setOpenAfterSave(false);
   };
 
   const handleDelete = () => {
@@ -93,12 +113,24 @@ export function TaskList({ tasks, loading, onSelectTask, onAddTask, onEditTask, 
   };
 
   const handleSubmit = (values: TaskFormValues) => {
+    const openTask = openAfterSave && editingTask ? { ...editingTask, ...values } : null;
     if (editingTask) {
       onEditTask(editingTask.id, values);
     } else {
       onAddTask(values);
     }
     closeForm();
+    if (openTask) onSelectTask(openTask);
+  };
+
+  const handleTaskClick = (task: CounterTask) => {
+    if (reordering) return;
+    if (shouldEditFirst(task)) {
+      setOpenAfterSave(true);
+      startEdit(task);
+    } else {
+      onSelectTask(task);
+    }
   };
 
   const startEdit = (task: CounterTask) => {
@@ -153,7 +185,7 @@ export function TaskList({ tasks, loading, onSelectTask, onAddTask, onEditTask, 
             className={`task-item ${reordering ? 'reordering' : ''} ${dragId === task.id ? 'dragging' : ''}`}
             data-task-id={reordering && !task.isDefault ? task.id : undefined}
           >
-            <div className="task-info" onClick={() => !reordering && onSelectTask(task)}>
+            <div className="task-info" onClick={() => handleTaskClick(task)}>
               <span className="task-name">{task.name}</span>
               <span className="task-details">
                 {task.targetCount === null ? 'Indefinite' : `Target: ${task.targetCount}`}

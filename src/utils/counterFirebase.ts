@@ -51,10 +51,12 @@ export const DEFAULT_TASK: CounterTask = {
 
 // Default adhkar tasks for new users (editable/deletable)
 const DEFAULT_ADHKAR = [
-  { name: 'أستغفر الله', targetCount: 100, countAtOnce: 1 },
+  { name: 'أستغفر الله', targetCount: 100, countAtOnce: 10 },
   { name: 'اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ', targetCount: 100, countAtOnce: 1 },
   { name: 'لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ', targetCount: 100, countAtOnce: 1 },
 ];
+
+export const DEFAULT_ADHKAR_NAMES = DEFAULT_ADHKAR.map((a) => a.name);
 
 // Tasks CRUD
 export const getUserTasksRef = (userId: string) =>
