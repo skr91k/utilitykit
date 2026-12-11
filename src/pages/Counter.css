@@ -220,48 +220,90 @@
   margin-top: 5px;
 }
 
-.login-prompt {
+.counter-page .login-prompt {
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: 340px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 20px;
-  padding: 40px;
+  justify-content: center;
+  gap: 0;
+  padding: 36px 28px 28px;
   background: linear-gradient(145deg, #1e1e2e, #2a2a3e);
   border-radius: 20px;
-  border: 2px solid #333;
+  border: 1px solid #34344a;
+  box-shadow: 0 10px 40px rgba(100, 108, 255, 0.15);
+  text-align: center;
+  box-sizing: border-box;
 }
 
-.login-prompt h2 {
-  margin: 0;
-  color: #fff;
-}
-
-.login-prompt p {
-  margin: 0;
-  color: #888;
-}
-
-.google-login-btn {
+.counter-page .login-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 3px solid #646cff;
   display: flex;
   align-items: center;
-  padding: 12px 24px;
-  background: #1a1a1a;
-  border: 1px solid #333;
-  border-radius: 10px;
+  justify-content: center;
   color: #fff;
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 18px;
+  box-shadow: 0 0 20px rgba(100, 108, 255, 0.35);
+}
+
+.counter-page .login-prompt h2 {
+  margin: 0 0 6px;
+  color: #fff;
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.counter-page .login-prompt p {
+  margin: 0 0 24px;
+  color: #8a8aa0;
+  font-size: 0.92rem;
+}
+
+.counter-page .login-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+.counter-page .google-login-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin: 0;
+  padding: 12px 20px;
+  border-radius: 12px;
   font-size: 1rem;
+  font-weight: 600;
   cursor: pointer;
   transition: all 0.2s ease;
+  background: #fff;
+  color: #222;
+  border: 1px solid #fff;
 }
 
-.google-login-btn:hover {
-  background: #2a2a2a;
+.counter-page .google-login-btn:hover {
+  background: #f0f0f5;
+}
+
+.counter-page .guest-login-btn {
+  background: transparent;
+  color: #c8c8e0;
+  border: 1px solid #44445e;
+}
+
+.counter-page .guest-login-btn:hover {
+  background: rgba(100, 108, 255, 0.1);
   border-color: #646cff;
-}
-
-.login-buttons {
-  display: flex;
-  gap: 12px;
+  color: #fff;
 }
 
 /* Task List Styles */
