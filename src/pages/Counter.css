@@ -44,6 +44,17 @@
   box-shadow: 0 10px 40px rgba(100, 108, 255, 0.3);
   -webkit-tap-highlight-color: transparent;
   -webkit-touch-callout: none;
+  position: relative;
+}
+
+.counter-step {
+  position: absolute;
+  top: 16%;
+  right: 16%;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #22c55e;
+  pointer-events: none;
 }
 
 @media (hover: hover) {

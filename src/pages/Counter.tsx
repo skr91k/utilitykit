@@ -607,6 +607,9 @@ function Counter() {
         className={`counter-circle ${cooldown ? 'cooldown' : ''}`}
         onClick={(e) => handleInteraction(e)}
       >
+        {selectedTask && (
+          <span className="counter-step">+{selectedTask.countAtOnce}</span>
+        )}
         <span className={`counter-value ${getSizeClass(targetText)}`}>{targetText}</span>
       </div>
     </div>
